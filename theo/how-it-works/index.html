@@ -37,7 +37,7 @@
           <li><strong>Citation</strong> &mdash; title, author, work, locator, and URL when available. Tappable for full source detail.</li>
           <li><strong>Limitation</strong> &mdash; explicit acknowledgement when a question is out of scope or a source can't be found.</li>
         </ul>
-        <p>Quotes are verified before display through a multi-stage grounding pipeline. If a citation can't be produced, the quote is omitted rather than fabricated.</p>
+        <p>Quotes come only from a reviewed collection of passages from each theologian's writings: the model picks a passage, and the server inserts its exact text and citation. If no reviewed passage fits, the answer has no quote rather than an invented one.</p>
       </section>
 
       <hr class="theo-rule">
@@ -83,7 +83,7 @@
           <li><strong>iOS client</strong> &mdash; SwiftUI, iOS 17+, Supabase Swift SDK.</li>
           <li><strong>Server</strong> &mdash; Express + TypeScript, Zod validation, Vitest for tests.</li>
           <li><strong>Database</strong> &mdash; Supabase PostgreSQL with pgvector for semantic search and pgsodium for encryption.</li>
-          <li><strong>AI</strong> &mdash; Google Gemini with grounding via <code>googleSearch</code>, abstracted behind a provider interface so the engine can be swapped without touching the client.</li>
+          <li><strong>AI</strong> &mdash; OpenAI (GPT-6 Luna through the Responses API), behind a provider interface so the engine can be swapped without touching the client.</li>
         </ul>
       </section>
     </main>
