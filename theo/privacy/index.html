@@ -25,7 +25,7 @@
 
     <main class="content">
       <h1 class="page-title">Privacy Policy</h1>
-      <p class="page-subtitle">Last updated <time datetime="2026-12-09">December 9, 2026</time></p>
+      <p class="page-subtitle">Last updated <time datetime="2026-12-10">December 10, 2026</time></p>
       <hr class="accent-rule">
 
       <section id="introduction">
@@ -45,6 +45,7 @@
           <li><strong>Account Information:</strong> Email address, name (if provided via social login), profile information</li>
           <li><strong>Authentication Data:</strong> OAuth tokens from Apple Sign-In or Google Sign-In</li>
           <li><strong>Usage Data:</strong> Questions you ask, conversations you create, theologian selections you make, responses you receive</li>
+          <li><strong>Journal Data:</strong> Journal entries and drafts you write, and the answers you give in guided reflections</li>
           <li><strong>Subscription Information:</strong> Payment processing handled by Apple; we receive confirmation of active subscription status only</li>
         </ul>
 
@@ -61,7 +62,7 @@
         <h3>2.3 Third-Party Data Sharing</h3>
         <p>We share data with the following third-party service providers to operate the App:</p>
         <ul>
-          <li><strong>Supabase (Database Hosting):</strong> Stores user account data, conversations, messages, and preferences. Data location: United States. Privacy policy: <a href="https://supabase.com/privacy" class="bg-inline-link">https://supabase.com/privacy</a></li>
+          <li><strong>Supabase (Database Hosting):</strong> Stores user account data, conversations, messages, journal entries and drafts, guided-reflection answers, and preferences. Data location: United States. Privacy policy: <a href="https://supabase.com/privacy" class="bg-inline-link">https://supabase.com/privacy</a></li>
           <li><strong>OpenAI (AI Processing):</strong> Generates theologian-attributed responses, guided-reflection questions and journal prompts. We send the text needed for each request (see section 9), never your name, email address or account identifiers. Privacy policy: <a href="https://openai.com/policies/privacy-policy/" class="bg-inline-link">https://openai.com/policies/privacy-policy/</a></li>
           <li><strong>Apple Sign-In (Authentication):</strong> Provides authentication services. We receive email address and name (optional). Privacy policy: <a href="https://www.apple.com/legal/privacy/" class="bg-inline-link">https://www.apple.com/legal/privacy/</a></li>
           <li><strong>Google Sign-In (Authentication):</strong> Provides authentication services. We receive email address, name, and profile photo. Privacy policy: <a href="https://policies.google.com/privacy" class="bg-inline-link">https://policies.google.com/privacy</a></li>
@@ -136,11 +137,13 @@
         <p>To delete your account, open the Theo app and navigate to Settings &gt; Account &gt; Delete Account. Upon account deletion:</p>
         <ul>
           <li>Your account information is immediately deactivated and inaccessible</li>
-          <li>All conversations and messages are permanently deleted from our production database within 30 days</li>
+          <li>All conversations, messages, journal entries, drafts and guided-reflection answers are permanently deleted from our production database within 30 days</li>
           <li>Personal information is removed from our active systems</li>
           <li>Backup copies are purged within 90 days</li>
           <li>Some information may be retained as required by law or for legitimate business purposes (e.g., fraud prevention, financial records)</li>
         </ul>
+
+        <p>You can also delete a single journal entry in the app. Deleting an entry erases it, with any guided-reflection answers it holds, from our production database at once. Discarding a guided reflection you have not saved erases its answers the same way. Backup copies are purged within 90 days.</p>
 
         <h3>5.2 Inactive Account Policy</h3>
         <p>If your account remains inactive (no login) for 3 years, we may delete your account and associated data after providing 30 days' notice to your registered email address.</p>
@@ -161,7 +164,7 @@
         <p>We use administrative, technical, and physical security measures to protect your personal information. These measures include:</p>
         <ul>
           <li>HTTPS encryption for all data in transit</li>
-          <li>Encrypted database storage for data at rest</li>
+          <li>Encrypted database storage for data at rest; journal entries are also encrypted individually, but the index of words used to search them is not yet</li>
           <li>OAuth 2.0 authentication protocols</li>
           <li>Secure database access controls and authentication</li>
           <li>Regular security audits and updates</li>
@@ -188,7 +191,7 @@
           <li>Subject to potential errors or inaccuracies inherent in AI systems</li>
           <li>Not a substitute for professional theological, spiritual, or religious counsel</li>
         </ul>
-        <p>To answer a request, we send OpenAI the text it needs: your question, earlier messages in the same conversation (or a summary of them), and, for guided reflections, the answers you have written in that session. We do not send your name, email address or account identifiers, but anything you type is sent as you wrote it, so avoid including details you do not want shared. We ask OpenAI not to store the requests. Under OpenAI's API terms, it does not use this data to train its models and keeps it for no more than 30 days to monitor for abuse, unless the law requires it to keep it longer.</p>
+        <p>To answer a request, we send OpenAI the text it needs: your question, earlier messages in the same conversation (or a summary of them), for guided reflections, the answers you have written in that session, and, when you use "Ask about this entry", that entry's text (up to 5,000 characters). Before you first use guided reflections or "Ask about this entry", the app tells you this and lets you choose not to: guided reflections then use a fixed set of questions and send nothing to OpenAI, and "Ask about this entry" is hidden. We do not send your name, email address or account identifiers, but anything you type is sent as you wrote it, so avoid including details you do not want shared. We ask OpenAI not to store the requests. Under OpenAI's API terms, it does not use this data to train its models and keeps it for no more than 30 days to monitor for abuse, unless the law requires it to keep it longer.</p>
       </section>
 
       <hr class="theo-rule">
