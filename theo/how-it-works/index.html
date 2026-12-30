@@ -44,7 +44,7 @@
 
       <section>
         <h2>The Theologians</h2>
-        <p>Each avatar comes with a profile describing their tradition, characteristic reasoning modes, the kinds of questions they engage well, and acknowledged limits. Conversations are bound to a single theologian &mdash; switching avatars starts a new conversation so context never bleeds between voices.</p>
+        <p>Each avatar comes with a profile describing their tradition, characteristic reasoning modes, the kinds of questions they engage well, and acknowledged limits. Each answer comes from one of them, or from all five side by side, and says whose view it gives. You can change whom you ask within a conversation.</p>
         <ul>
           <li><strong>Augustine of Hippo</strong> &mdash; grace, sin, the City of God, autobiographical reflection.</li>
           <li><strong>Thomas Aquinas</strong> &mdash; faith and reason, natural theology, scholastic synthesis.</li>
@@ -63,7 +63,7 @@
           <li><strong>Third-person only</strong> &mdash; the theologian is referenced, not impersonated. Authored text never uses first-person pronouns.</li>
           <li><strong>Quotes always cited</strong> &mdash; uncitable quotes are dropped, not invented.</li>
           <li><strong>Interpretation and quotes are separated</strong> &mdash; commentary and quoted text are distinct segments, never mixed in a single block.</li>
-          <li><strong>One avatar per conversation</strong> &mdash; switching theologians starts a new conversation.</li>
+          <li><strong>One scope per answer</strong> &mdash; each answer comes from one theologian or from all five, and is labelled with that.</li>
           <li><strong>Engine swappability</strong> &mdash; the LLM provider lives behind an interface; the client and database schema don't change when it does.</li>
         </ul>
       </section>
@@ -71,18 +71,11 @@
       <hr class="theo-rule">
 
       <section>
-        <h2>Trust Language</h2>
-        <p>User-facing uncertainty is expressed in evidence tiers &mdash; <em>well-supported</em>, <em>partially supported</em>, <em>interpretive</em> &mdash; not numeric probabilities. The aim is for the interface to be honest about what it does and doesn't know without inventing precision it can't justify.</p>
-      </section>
-
-      <hr class="theo-rule">
-
-      <section>
         <h2>Stack</h2>
         <ul>
-          <li><strong>iOS client</strong> &mdash; SwiftUI, iOS 17+, Supabase Swift SDK.</li>
+          <li><strong>iOS client</strong> &mdash; SwiftUI, iOS 18+, Supabase Swift SDK.</li>
           <li><strong>Server</strong> &mdash; Express + TypeScript, Zod validation, Vitest for tests.</li>
-          <li><strong>Database</strong> &mdash; Supabase PostgreSQL with pgvector for semantic search and pgsodium for encryption.</li>
+          <li><strong>Database</strong> &mdash; Supabase PostgreSQL with pgvector for semantic search. Conversations and journal entries are encrypted before they are stored.</li>
           <li><strong>AI</strong> &mdash; OpenAI (GPT-6 Luna through the Responses API), behind a provider interface so the engine can be swapped without touching the client.</li>
         </ul>
       </section>

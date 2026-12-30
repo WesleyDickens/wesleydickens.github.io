@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support &mdash; Theo</title>
-  <meta name="description" content="Beta access requests, bug reports, and feedback for Theo iOS app">
+  <meta name="description" content="Help, bug reports, and feedback for the Theo iPhone app">
   <meta property="og:title" content="Support — Theo">
-  <meta property="og:description" content="Beta access requests, bug reports, and feedback for Theo iOS app">
+  <meta property="og:description" content="Help, bug reports, and feedback for the Theo iPhone app">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wesleydickens.com/theo/support/">
   <meta name="twitter:card" content="summary">
@@ -25,14 +25,17 @@
 
     <main class="content">
       <h1 class="page-title">Support</h1>
-      <p class="page-subtitle">Beta access requests, bug reports, and feedback.</p>
+      <p class="page-subtitle">Help, bug reports, and feedback.</p>
       <hr class="accent-rule">
 
       <section id="contact">
         <h2>Get in touch</h2>
         <p>I read every message. Reply within a few days.</p>
 
+        <p id="report-note" hidden>You are reporting one of Theo's answers. Its number goes with your message, its text does not. Say what is wrong with it. Your name and email are only needed if you want a reply.</p>
+
         <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" id="answer" name="answer" value="" disabled>
           <input type="hidden" name="access_key" value="8f9d4891-8cb4-4669-921d-fa5f3cc4f6ee">
           <input type="hidden" name="subject" value="Theo Support Request">
           <input type="hidden" name="from_name" value="Theo Support Form">
@@ -51,7 +54,7 @@
             <label for="category">Category</label>
             <select id="category" name="category" required>
               <option value="">Select a category</option>
-              <option value="Beta Access">Beta Access</option>
+              <option value="Report an Answer">Report an answer</option>
               <option value="Bug Report">Bug Report</option>
               <option value="Feedback">Feedback</option>
               <option value="Other">Other</option>
@@ -65,6 +68,20 @@
 
           <button type="submit" class="btn-submit">Send Message</button>
         </form>
+        <script>
+          // "Report" under an answer in the app opens this page as ?answer=<the answer's number>
+          (function () {
+            var number = new URLSearchParams(location.search).get('answer') || '';
+            if (!/^[0-9a-f-]{36}$/i.test(number)) return;
+            var get = function (id) { return document.getElementById(id); };
+            get('answer').value = number;
+            get('answer').disabled = false;
+            get('category').value = 'Report an Answer';
+            get('name').required = get('email').required = false;
+            get('message').placeholder = 'What is wrong with the answer?';
+            get('report-note').hidden = false;
+          })();
+        </script>
       </section>
 
       <hr class="theo-rule">
@@ -74,8 +91,8 @@
 
         <details>
           <summary>How accurate are the theologian responses?</summary>
-          <p>Responses are AI-generated interpretations grounded in what the theologians actually wrote &mdash; not fabricated quotes or invented citations. Every response passes through a verification pipeline that checks claims against real sources before surfacing them. You'll see citations you can follow up on.</p>
-          <p>That said, these are interpretations, not the theologians' actual words. For authoritative guidance, consult primary sources or a qualified pastor or scholar. See <a href="/theo/how-it-works" class="bg-inline-link">How It Works</a> for the full picture.</p>
+          <p>The answers are written by AI and describe what each theologian taught. The quotes are not: each comes word for word from a checked collection of their writings, with its source. If no quote fits, the answer has none.</p>
+          <p>An answer can still be wrong. Tap Report under it to tell me. For authoritative guidance, consult primary sources or a qualified pastor or scholar. See <a href="/theo/how-it-works" class="bg-inline-link">How It Works</a> for the full picture.</p>
         </details>
 
         <details>
