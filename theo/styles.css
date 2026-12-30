@@ -88,29 +88,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Beta badge — small caps tag with amber dot ── */
-.beta-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--accent-ink);
-  margin-bottom: 1.25rem;
-}
-
-.beta-badge::before {
-  content: '';
-  display: inline-block;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 /* ── Page title block ── */
 .page-title {
   font-family: var(--font-display);
